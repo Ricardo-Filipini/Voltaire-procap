@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada de Cândido: Uma Análise Visual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 384px;
+            }
+        }
+        .stat-card h3 {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #004385;
+        }
+        .stat-card p {
+            font-size: 1.125rem;
+            color: #00A3E0;
+        }
+        .flow-diagram-arrow {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #00A3E0;
+            align-self: center;
+        }
+        .flow-diagram-box {
+            border: 2px solid #004385;
+            background-color: #F0F9FF;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#004385] to-[#00A3E0]">
+                A Jornada de Cândido
+            </h1>
+            <p class="text-xl text-gray-600 mt-2">Uma Análise Visual do "Otimismo" de Voltaire</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">O Ponto de Partida: O Castelo</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    A história começa no castelo de Thunder-ten-tronckh, onde o jovem Cândido é ensinado por seu mestre, Pangloss. A filosofia de Pangloss é absoluta: tudo o que acontece é para o bem, pois este é "o melhor dos mundos possíveis". Esta crença única molda a visão de mundo inicial de Cândido.
+                </p>
+                <div class="chart-container">
+                    <canvas id="panglossChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">O Choque com a Realidade: O Mal no Mundo</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Expulso do castelo, Cândido encontra um mundo que contradiz diretamente os ensinamentos de Pangloss. Ele testemunha o "Mal Moral" (causado por humanos) e o "Mal Físico" (desastres naturais), forçando-o a questionar sua filosofia.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <h3 class="text-xl font-bold text-center text-gray-700 mb-2">Fontes do Sofrimento de Cândido (Mal Moral)</h3>
+                        <div class="chart-container" style="height: 400px;">
+                            <canvas id="evilChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-around space-y-4">
+                        <div class="stat-card text-center p-6 bg-blue-50 rounded-lg shadow-inner">
+                            <h3>30.000</h3>
+                            <p>Mortos no Terremoto de Lisboa (Mal Físico)</p>
+                        </div>
+                        <div class="stat-card text-center p-6 bg-blue-50 rounded-lg shadow-inner">
+                            <h3 class="text-4xl text-[#004385]">"É a esse preço que vós comeis açúcar na Europa."</h3>
+                            <p class="mt-4">O Escravo de Suriname (Mal Moral)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">A Utopia: Eldorado</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Cândido e seu valete Cacambo descobrem o Eldorado, uma sociedade perfeita e isolada do resto do mundo. Lá, a riqueza material não tem valor e não existem conflitos, tribunais ou fanatismo religioso.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center text-lg p-3 bg-blue-50 rounded-lg">
+                        <span class="text-2xl mr-4">💰</span> Ouro e joias são tratados como "lama e calhaus".
+                    </li>
+                    <li class="flex items-center text-lg p-3 bg-blue-50 rounded-lg">
+                        <span class="text-2xl mr-4">⚖️</span> Não existem prisões, tribunais ou processos.
+                    </li>
+                    <li class="flex items-center text-lg p-3 bg-blue-50 rounded-lg">
+                        <span class="text-2xl mr-4">🙏</span> A religião é apenas gratidão a Deus, sem dogmas ou clérigos.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">Por que Deixar o Paraíso?</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Apesar da perfeição, Cândido decide deixar o Eldorado. Sua motivação é uma mistura de amor (reencontrar Cunegunda) e vaidade (o desejo de ser fabulosamente rico no mundo exterior, algo impossível no Eldorado onde todos são iguais).
+                </p>
+                <div class="chart-container">
+                    <canvas id="eldoradoChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">O Conflito Filosófico</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    A jornada de Cândido torna-se um campo de batalha filosófico. De um lado, Pangloss, que reaparece como escravo e insiste que tudo está bem. Do outro, Martinho, um estudioso pessimista que Cândido contrata, que acredita que o mal domina o mundo. Cândido fica preso entre os dois extremos.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-around text-center p-4">
+                    <div class="flow-diagram-box p-6 rounded-lg shadow-lg w-full md:w-1/4">
+                        <h3 class="text-2xl font-bold text-red-600">PANGLOSS</h3>
+                        <p class="text-lg">Otimismo: "Tudo está bem."</p>
+                    </div>
+                    <div class="flow-diagram-arrow my-4 md:my-0 md:mx-4">➡️</div>
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-inner w-full md:w-1/3">
+                        <h3 class="text-2xl font-bold text-gray-800">CÂNDIDO</h3>
+                        <p class="text-lg">Ouvinte Confuso</p>
+                    </div>
+                    <div class="flow-diagram-arrow my-4 md:my-0 md:mx-4">⬅️</div>
+                    <div class="flow-diagram-box p-6 rounded-lg shadow-lg w-full md:w-1/4">
+                        <h3 class="text-2xl font-bold text-blue-800">MARTINHO</h3>
+                        <p class="text-lg">Pessimismo: "Tudo está mal."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#004385] mb-4">A Conclusão: A Chácara</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    No final, o grupo se estabelece em uma pequena chácara na Turquia. Eles estão infelizes e entediados até encontrarem um velho turco que explica sua filosofia simples: o trabalho prático é a única forma de afastar os três grandes males da humanidade.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-center text-gray-700 mb-2">Os Três Males Afastados pelo Trabalho</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="conclusionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-card text-center p-10 bg-blue-50 rounded-lg shadow-inner">
+                        <h3 class="text-4xl md:text-5xl text-[#004385]">"Isso está bem falado, mas é preciso cultivar o nosso jardim."</h3>
+                        <p class="mt-4 text-xl">A Filosofia Final de Cândido</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-8 mt-10 text-gray-500">
+        <p>Infográfico gerado com Chart.js e Tailwind CSS. Este artefato não utiliza Mermaid JS nem gráficos SVG.</p>
+    </footer>
+
+    <script>
+        (function() {
+            const chartColors = ['#004385', '#00A3E0', '#00CFFC', '#9BF1FF'];
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: 'Inter'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+
+            const panglossCtx = document.getElementById('panglossChart').getContext('2d');
+            new Chart(panglossCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['O Melhor dos Mundos Possíveis'],
+                    datasets: [{
+                        label: 'Filosofia de Pangloss',
+                        data: [100],
+                        backgroundColor: [chartColors[0]],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...defaultChartOptions }
+            });
+
+            const evilCtx = document.getElementById('evilChart').getContext('2d');
+            new Chart(evilCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Fanatismo', 'Religioso (Inquisição)'],
+                        'Guerra (Búlgaros)', 
+                        ['Ganância Humana', '(Roubo, Escravidão)']
+                    ],
+                    datasets: [{
+                        label: 'Fontes de Sofrimento',
+                        data: [80, 90, 70],
+                        backgroundColor: [chartColors[0], chartColors[1], chartColors[2]],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { display: false },
+                            grid: { display: false },
+                        },
+                        x: {
+                            ticks: { font: { size: 14, family: 'Inter' } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        ...defaultChartOptions.plugins,
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            const eldoradoCtx = document.getElementById('eldoradoChart').getContext('2d');
+            new Chart(eldoradoCtx, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        ['Amor por', 'Cunegunda'], 
+                        ['Vaidade /', 'Desejo de Riqueza']
+                    ],
+                    datasets: [{
+                        label: 'Razões para Sair do Eldorado',
+                        data: [60, 40],
+                        backgroundColor: [chartColors[1], chartColors[0]],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...defaultChartOptions }
+            });
+
+            const conclusionCtx = document.getElementById('conclusionChart').getContext('2d');
+            new Chart(conclusionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['O Tédio', 'O Vício', 'A Necessidade'],
+                    datasets: [{
+                        label: 'Males Afastados pelo Trabalho',
+                        data: [100, 100, 100],
+                        backgroundColor: [chartColors[2], chartColors[1], chartColors[0]],
+                        barPercentage: 0.6,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { display: false },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { font: { size: 16, family: 'Inter', weight: 'bold' } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        ...defaultChartOptions.plugins,
+                        legend: { display: false }
+                    }
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
